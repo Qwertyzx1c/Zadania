@@ -8,5 +8,7 @@
 8. SELECT kod_produktu, nazwa, data_dodania FROM produkty WHERE stan_magazynowy = 0 AND aktywny = 1;
 9. SELECT imie, UPPER(NAZWISKO) FROM klienci ORDER BY id_klienta ASC LIMIT 20;
 10. SELECT nazwa FROM produkty WHERE CHAR_LENGTH(nazwa) > 25;
-11. 
-12. 
+11. SELECT imie,nazwisko,LOWER(CONCAT(LEFT(imie, 1), nazwisko)) AS login FROM klienci ORDER BY id_klienta ASC LIMIT 15;
+12. SELECT id_klienta, SUBSTRING_INDEX(email, "@", -1) as email , COUNT(*) FROM klienci GROUP by SUBSTRING_INDEX(email, "@", -1);
+13. 
+14. 
