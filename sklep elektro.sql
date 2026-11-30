@@ -6,4 +6,7 @@
 6. SELECT id_zamowienia, data_zamowienia, metoda_platnosci FROM zamowienia WHERE status = "Anulowane" AND data_zamowienia > "2025-01-01" ORDER BY data_zamowienia DESC;
 7. SELECT DISTINCT miasto FROM klienci ORDER BY miasto ASC;
 8. SELECT kod_produktu, nazwa, data_dodania FROM produkty WHERE stan_magazynowy = 0 AND aktywny = 1;
-9.
+9. SELECT imie, UPPER(NAZWISKO) FROM klienci ORDER BY id_klienta ASC LIMIT 20;
+10. SELECT nazwa FROM produkty WHERE CHAR_LENGTH(nazwa) > 25;
+11. 
+12. 
