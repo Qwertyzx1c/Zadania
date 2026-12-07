@@ -383,6 +383,3 @@ JOIN kategorie nadrz ON nadrz.id_kategorii = pod.id_kategorii_nadrzednej
 ORDER BY nadrz.nazwa, pod.nazwa;
 
 
-
--- ZADANIE 13 
-SELECT id_produktu, kod_produktu , SUBSTRING_INDEX(kod_produktu, "-", 1)FROM produkty;
