@@ -245,13 +245,11 @@ WHERE MONTH(data_urodzenia) = 11
 ORDER BY dzien_urodzin;
 
 -- ZADANIE 39
-SELECT MONTH(data_zamowienia) AS miesiac,
-COUNT(*) AS liczba_zamowien
-FROM zamowienia
-WHERE data_zamowienia >= '2025-01-01'
-AND data_zamowienia < '2026-01-01'
-GROUP BY MONTH(data_zamowienia)
-ORDER BY miesiac;
+SELECT MONTH(data_zamowienia) AS miesiac, 
+COUNT(*) AS liczba_zamowien 
+FROM zamowienia 
+WHERE data_zamowienia >= '2025-01-01' AND data_zamowienia < '2026-01-01' 
+GROUP BY MONTH(data_zamowienia) ORDER BY data_zamowienia ASC;
 
 -- ZADANIE 40
 SELECT COUNT(*) AS liczba_produktow,
