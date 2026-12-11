@@ -382,4 +382,67 @@ FROM kategorie pod
 JOIN kategorie nadrz ON nadrz.id_kategorii = pod.id_kategorii_nadrzednej
 ORDER BY nadrz.nazwa, pod.nazwa;
 
+-- ZADANIE 57
+SELECT z.id_zamowienia, z.data_zamowienia, k.imie, k.nazwisko,
+p.imie AS pracownik,
+SUM(pz.ilosc * pz.cena_jednostkowa * (1-pz.rabat_proc)) AS wartosc
+FROM zamowienia z
+JOIN klienci k ON z.id_klienta = k.id_klienta
+LEFT JOIN pracownicy p ON z.id_pracownika = p.id_pracownika
+JOIN pozycje_zamowien pz ON z.id_zamowienia = pz.id_zamowienia
+WHERE z.id_zamowienia BETWEEN 1 AND 20
+GROUP BY z.id_zamowienia;
 
+-- ZADANIE 58
+SELECT k.imie, k.nazwisko, k.miasto,
+SUM(pz.ilosc * pz.cena_jednostkowa * (1-pz.rabat_proc)) AS suma
+FROM klienci k
+JOIN zamowienia z ON k.id_klienta = z.id_klienta
+JOIN pozycje_zamowien pz ON z.id_zamowienia = pz.id_zamowienia
+WHERE z.status = 'anulowane'
+GROUP BY k.id_klienta
+ORDER BY suma DESC
+LIMIT 5;
+
+-- ZADANIE 59
+SELECT k2.nazwa, SUM(pz.ilosc * pz.cena_jednostkowa * (1-pz.rabat_proc)) AS sprzedaz
+FROM pozycje_zamowien pz
+JOIN produkty p ON pz.id_produktu = p.id_produktu
+JOIN kategorie k ON p.id_kategorii = k.id_kategorii
+JOIN kategorie k2 ON k.id_kategorii_nadrzednej = k2.id_kategorii
+JOIN zamowienia z ON pz.id_zamowienia = z.id_zamowienia
+WHERE z.status = 'anulowane'
+GROUP BY k2.nazwa;
+
+-- ZADANIE 60
+SELECT p.imie, p.nazwisko, p.stanowisko
+FROM pracownicy p
+LEFT JOIN zamowienia z ON p.id_pracownika = z.id_pracownika
+WHERE z.id_zamowienia IS NULL;
+
+-- ZADANIE 61
+SELECT p.imie, p.nazwisko, COUNT(*) AS liczba
+FROM pracownicy p
+JOIN zamowienia z ON p.id_pracownika = z.id_pracownika
+WHERE z.status = 'anulowane'
+GROUP BY p.id_pracownika
+ORDER BY liczba DESC;
+
+-- ZADANIE 62
+SELECT d.nazwa, d.kraj, SUM(pz.ilosc) AS sztuki
+FROM dostawcy d
+LEFT JOIN produkty p ON d.id_dostawcy = p.id_dostawcy
+LEFT JOIN pozycje_zamowien pz ON p.id_produktu = pz.id_produktu
+GROUP BY d.id_dostawcy
+ORDER BY sztuki DESC;
+
+-- ZADANIE 63
+SELECT z.id_zamowienia, z.data_zamowienia, k.imie, k.nazwisko,
+pz.ilosc, pz.cena_jednostkowa
+FROM zamowienia z
+JOIN klienci k ON z.id_klienta = k.id_klienta
+JOIN pozycje_zamowien pz ON z.id_zamowienia = pz.id_zamowienia
+JOIN produkty p ON pz.id_produktu = p.id_produktu
+WHERE p.nazwa = 'Sony PlayStation 5'
+ORDER BY z.data_zamowienia DESC
+LIMIT 10;
